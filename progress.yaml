@@ -1,0 +1,10 @@
+# progress.yaml : machine-written by tools/graph.py. Edit only via the CLI so history stays honest.
+# Starting state mirrors your README (Phase 0: linear algebra + Python fundamentals).
+# After you check your diagnostic results, record what you already know with:
+#   python tools/graph.py place <node> <node> ...
+nodes:
+  LA:
+    status: learning
+  PY:
+    status: learning
+overrides: []

@@ -44,7 +44,7 @@ def forward_map(img, M):
         shape.append(max(row_shape))
 
     x_cols, y_rows = shape
-    output = np.zeros((y_rows + 1, x_cols + 1))
+    output = np.zeros((y_rows + 1, x_cols + 1), dtype=img.dtype)
 
     X_vals = []
     Y_vals = []
@@ -84,7 +84,7 @@ def num_zero(img_output):
 
 assert np.array_equal(pixel_coords(2, 3), P_hand), "pixel_coords failed to give P_hand for 2, 3"
 assert np.array_equal(pixel_coords(1, 1), np.array([[0], [0]])), "pixel_coords failed to give [[0], [0]]"
-assert np.array_equal(forward_map(img, R_90_ccw), np.array([[4, 1], [5, 2], [6, 3]])), "forward_map failed to give nnp.array([[4, 1], [5, 2], [6, 3]])) for R_90CCW image transformation"
+assert np.array_equal(forward_map(img, R_90_ccw), np.array([[4, 1], [5, 2], [6, 3]])), "forward_map failed to give np.array([[4, 1], [5, 2], [6, 3]])) for R_90CCW image transformation"
 assert np.array_equal(pixel_coords(*(np.shape(img))), P_hand), "pixel_coords failed to give P_hand for img"
 assert np.array_equal(forward_map(img, S), np.array([[1, 0, 2, 0, 3], [0, 0, 0, 0, 0], [4, 0, 5, 0, 6]])), "forward_map failed to give np.array([[1, 0, 2, 0, 3], [0, 0, 0, 0, 0], [4, 0, 5, 0, 6]])) for S scaling transformation img"
 
@@ -109,8 +109,10 @@ print("ALL TEST PASS")
 #stop 12:45
 
 
-
-
+test = np.array([['a', 'b', 'c'], ['d', 'e', 'f']])
+tt = np.array([['a', 'b']])
+print(test.dtype)
+print(forward_map(tt, S))
 
 
 

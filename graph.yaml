@@ -1,0 +1,97 @@
+# graph.yaml : the dependency graph (structure only; hand-edited, version-controlled)
+# Progress lives in progress.yaml and is written by tools/graph.py. Never hand-edit that.
+#
+# Fields per node
+#   name   : human label (no double quotes or parentheses; used in the Mermaid export)
+#   track  : core (shared) | amadeus | worlds
+#   conf   : E = established, G = best guess (revise freely; log changes in the changelog below)
+#   needs  : strict prerequisites (node ids). All must be MASTERED before you can start this node.
+#   covers : (optional) lower nodes this node genuinely re-exercises. Passing this node's closed-book
+#            gate pushes their next review back one step (the implicit-repetition idea). Weights are guesses.
+#   path   : (optional) folder in this repo where the node's notes.md + from-scratch scripts live.
+#   gate   : the L2 milestone: build it from a blank file, pass tests, match a reference.
+#
+# Gate levels (see tools/graph.py):  L1 closed-book retrieval, L2 the milestone, L3 a transfer twist
+# run at least 3 days after L2. All three = Mastered.
+#
+# Changelog
+#   v0.2  Added ALGO and MLB (match your existing repo folders); DL now needs MLB.
+#         Added the Amadeus track. Worlds track unchanged from the learning-system doc (v0.1).
+
+meta:
+  version: 0.2
+  intervals_days: [1, 3, 7, 14, 30, 60, 120, 240]   # review spacing; stretch/shrink with performance
+  l3_min_gap_days: 3
+
+nodes:
+  # ---------------- CORE (shared by both tracks) ----------------
+  LA:   {name: Linear algebra, track: core, conf: E, needs: [], path: linear-algebra, gate: "NumPy-only QR/SVD + PCA on 8x8 anime-frame patches; match numpy.linalg to 1e-6"}
+  CALC: {name: Calculus and autodiff, track: core, conf: E, needs: [LA], path: calculus, gate: "Reverse-mode autodiff engine (>=15 ops) passing grad checks vs PyTorch; hand-derive projection Jacobian"}
+  PROB: {name: Probability and statistics, track: core, conf: E, needs: [CALC], gate: "Derive ELBO closed-book; Metropolis sampler on 2D mixture; KL + importance sampling"}
+  OPT:  {name: Numerical optimization, track: core, conf: E, needs: [LA, CALC], gate: "SGD/momentum/Adam/AdamW from scratch; reproduce Adam vs SGD behavior on logistic regression"}
+  SIG:  {name: Signals and sampling, track: core, conf: E, needs: [LA, CALC], gate: "FFT + 2D DFT from scratch; demo aliasing of a 1px outline under downsampling"}
+  PY:   {name: Research coding hygiene, track: core, conf: E, needs: [], gate: "Repo skeleton with tests, seeding, logging, CI; log-softmax and NumPy conv tested vs PyTorch"}
+  ALGO: {name: Algorithms and data structures, track: core, conf: E, needs: [PY], path: introduction-to-algorithm-and-machine-learning, gate: "Sorting, binary search, hash map, heap, BFS/DFS implemented with property-based tests"}
+  MLB:  {name: ML basics from scratch, track: core, conf: E, needs: [LA, CALC, PY], path: introduction-to-algorithm-and-machine-learning, gate: "Linear + logistic regression via hand-derived gradient descent, no libraries; match sklearn"}
+  DL:   {name: Deep learning from scratch, track: core, conf: E, needs: [CALC, OPT, PY, MLB], covers: [CALC, OPT, MLB], gate: "Own conv/BatchNorm/residual layers; ResNet-style CIFAR-10 >=90% in <15 min on one GPU"}
+  ATT:  {name: Attention and transformers, track: core, conf: E, needs: [DL], covers: [DL], gate: "Char-level GPT matching nanoGPT loss curve within 5%; RoPE with causal-mask tests"}
+
+  # ---------------- AMADEUS TRACK (memory-enabled character AI) ----------------
+  TOK:          {name: Tokenization and language modeling, track: amadeus, conf: E, needs: [PROB, PY, ALGO], gate: "BPE tokenizer from scratch matching a reference on a test corpus; bigram LM with perplexity"}
+  PRETRAIN:     {name: Pretraining mechanics, track: amadeus, conf: E, needs: [ATT, TOK, OPT], covers: [ATT, OPT], gate: "Train a 10-50M param GPT on TinyStories; mixed precision; train/val curves and perplexity"}
+  SERVE:        {name: Inference and sampling, track: amadeus, conf: E, needs: [ATT], gate: "KV cache + top-p/temperature from scratch; measure speedup; serve a quantized model locally"}
+  SFT:          {name: Supervised fine-tuning, track: amadeus, conf: E, needs: [PRETRAIN], gate: "SFT a 1-3B open model on dialogue with assistant-only loss masking; before/after eval"}
+  LORA:         {name: LoRA and QLoRA, track: amadeus, conf: E, needs: [SFT, LA], covers: [LA], gate: "LoRA layer from scratch matching peft numerically; fine-tune and merge weights"}
+  PREF:         {name: Preference optimization (DPO), track: amadeus, conf: E, needs: [SFT, PROB, OPT], gate: "DPO loss from scratch; train on in-character preference pairs; win-rate vs SFT"}
+  PDATA:        {name: Persona data engineering, track: amadeus, conf: G, needs: [SFT], gate: "2k-turn persona dataset for an ORIGINAL character with datasheet, licensing notes, inter-rater check"}
+  EMBED:        {name: Embeddings and retrieval, track: amadeus, conf: E, needs: [ATT, LA], covers: [LA], gate: "Dense retriever + BM25 from scratch on your own notes; recall@k comparison"}
+  AMEM:         {name: Memory architecture, track: amadeus, conf: G, needs: [EMBED, SERVE], covers: [EMBED], gate: "Memory stream (recency x importance x relevance) + reflection; recall tested over 100-turn simulated chats"}
+  AMEMEVAL:     {name: Memory evaluation, track: amadeus, conf: G, needs: [AMEM], gate: "Harness: single-hop, temporal, update/contradiction, abstention; vs a long-context-only baseline"}
+  PERSONA_EVAL: {name: Persona consistency evaluation, track: amadeus, conf: G, needs: [PDATA, PREF], gate: "Persona-drift eval over 50-turn chats; prompt-only vs LoRA vs DPO ablation with a human check"}
+  PMEM:         {name: Parametric vs retrieval memory, track: amadeus, conf: G, needs: [LORA, AMEM], gate: "Retrieval vs LoRA-memory vs both on 100 facts with updates; forgetting measured"}
+  STRUCT:       {name: Structured output and affect control, track: amadeus, conf: E, needs: [SFT], gate: "Model emits JSON with text, emotion, gesture via constrained decoding; >=99% valid"}
+  ASR:          {name: Speech recognition, track: amadeus, conf: E, needs: [DL, SIG], gate: "Log-mel from scratch; streaming Whisper + VAD; WER on your own recordings"}
+  TTS:          {name: Speech synthesis, track: amadeus, conf: E, needs: [DL, SIG], gate: "Run an open TTS model; measure time-to-first-audio; explain mel + vocoder pipeline"}
+  VOICE:        {name: Real-time voice loop, track: amadeus, conf: G, needs: [SERVE, ASR, TTS], gate: "Streaming ASR -> LLM -> TTS with barge-in; under 1 s time-to-first-audio, measured"}
+  AVATAR:       {name: Avatar and lip-sync, track: amadeus, conf: G, needs: [STRUCT, TTS], gate: "VRM or Live2D avatar driven by emotion tags and visemes; audio-visual sync under 100 ms"}
+  SAFETY:       {name: Safety, privacy and consent, track: amadeus, conf: G, needs: [AMEM], gate: "Threat model + red-team: memory poisoning, persona jailbreak; memory delete and export"}
+  AMADEUS:      {name: Amadeus v1 capstone, track: amadeus, conf: G, needs: [AMEMEVAL, PERSONA_EVAL, VOICE, AVATAR, SAFETY], gate: "Weeks-long deployment with voice, memory, persona, avatar; 5 testers; own eval targets met"}
+  EMBODIED:     {name: Amadeus inside an explorable world, track: amadeus, conf: G, needs: [AMADEUS, RTW], gate: "Amadeus inhabiting a real-time explorable anime world (joins the two tracks)"}
+
+  # ---------------- WORLDS TRACK (generative anime worlds; see the learning-system doc) ----------------
+  GEO:   {name: 3D geometry and cameras, track: worlds, conf: E, needs: [LA], gate: "Pinhole camera lib (quat to matrix, look-at, Plucker maps) tested vs OpenCV conventions"}
+  COL:   {name: Light and color science, track: worlds, conf: E, needs: [LA], gate: "sRGB/linear/XYZ/Lab/OKLab + DeltaE2000; palette extraction on 20 frames"}
+  VIS:   {name: Visual perception, track: worlds, conf: E, needs: [COL, SIG], gate: "Gabor edge detector vs Sobel; reproduce contrast illusions; explain line boil"}
+  TOUCH: {name: Touch and tactile psychophysics, track: worlds, conf: G, needs: [PROB, SIG], gate: "Simulated 2AFC observer (d-prime, ROC) + self-pilot vibrotactile threshold curve"}
+  AE:    {name: VAEs and latents, track: worlds, conf: E, needs: [DL, PROB], gate: "VAE at 8x/16x on toon renders; edge-IoU outline retention; edge-weighted loss gain"}
+  RAST:  {name: Rasterization and shaders, track: worlds, conf: E, needs: [GEO, PY], gate: "Under-500-line software rasterizer ported to GLSL; matches reference within tolerance"}
+  NPR:   {name: Toon shading and line rendering, track: worlds, conf: E, needs: [RAST, COL, VIS], gate: "Walkable toon scene: ramp shading + normal/depth outlines; measure and cut outline flicker"}
+  VOL:   {name: Volume rendering and NeRF, track: worlds, conf: E, needs: [GEO, DL], gate: "Tiny NeRF within 1.5 dB of reference on Lego; fit a toon scene and document breakage"}
+  GPU:   {name: GPU kernels, track: worlds, conf: E, needs: [PY, DL], gate: "Triton fused softmax + tiled matmul at >=50% of cuBLAS; Nsight profile"}
+  PSY:   {name: Psychophysics, track: worlds, conf: E, needs: [PROB, VIS], gate: "Pre-registered 2AFC with >=8 observers; psychometric fit with CI"}
+  HAP1:  {name: Haptic rendering, track: worlds, conf: E, needs: [SIG, TOUCH, GEO], gate: "1 kHz virtual wall/texture sim; stability vs stiffness and sample rate"}
+  DIFF:  {name: Diffusion, track: worlds, conf: E, needs: [AE, PROB], gate: "DDPM from scratch (2D then MNIST), eps/v-pred, DDIM; FID/KID vs diffusers"}
+  FM:    {name: Flow matching, track: worlds, conf: E, needs: [DIFF], gate: "Flow matching + ODE sampler; 4-step vs 50-step vs DDPM; straightness measure"}
+  LDM:   {name: Latent diffusion and conditioning, track: worlds, conf: E, needs: [DIFF, ATT, AE], gate: "Small latent diffusion + CFG + ControlNet-style depth/line branch; edge IoU"}
+  VDIT:  {name: Video DiT, track: worlds, conf: E, needs: [LDM, FM, ATT], covers: [ATT, LDM], gate: "Mini video DiT (3D-RoPE, AdaLN-Zero) + 3D causal VAE; line-boil metric"}
+  CAM:   {name: Camera conditioning, track: worlds, conf: G, needs: [GEO, ATT], gate: "Plucker conditioning; pose error from generated frames via VGGT or COLMAP"}
+  GS:    {name: Gaussian splatting, track: worlds, conf: E, needs: [VOL, GPU, GEO], covers: [VOL, GEO], gate: "Tile-based differentiable Gaussian rasterizer; grad-check; within 1 dB of gsplat"}
+  DR:    {name: Differentiable rendering, track: worlds, conf: E, needs: [RAST, VOL], gate: "Soft-silhouette rasterizer; recover mesh, material, light with nvdiffrast or Mitsuba 3"}
+  STG:   {name: Stylized 3D reconstruction, track: worlds, conf: G, needs: [GS, NPR, CAM, DR], gate: "Toon-ramp head replacing SH in a gsplat fork; Toon3D pipeline on 5 anime backgrounds"}
+  AIM:   {name: Anime-domain generative modeling, track: worlds, conf: G, needs: [LDM, NPR], gate: "Keyframe-interpolation baseline on cel renders; line, banding, flicker vs ToonCrafter"}
+  PMET:  {name: Perceptual metrics, track: worlds, conf: G, needs: [PSY, DIFF], gate: "FID/KID/LPIPS/video metric + >=10-rater 2AFC agreement study on 50 pairs"}
+  HAP2:  {name: Generative haptics, track: worlds, conf: G, needs: [HAP1, LDM], gate: "Visual-to-vibrotactile baseline on LMT-108 with spectral and human tests"}
+  ART:   {name: Anime visual language, track: worlds, conf: G, needs: [VIS, NPR], gate: "Annotated atlas of 15 background shots; scene using two deliberate perspective cheats"}
+  ARV:   {name: Autoregressive video diffusion, track: worlds, conf: G, needs: [VDIT], gate: "Diffusion Forcing vs Self Forcing vs teacher forcing drift curves over 200+ frames"}
+  AWM:   {name: Action-conditioned world models, track: worlds, conf: E, needs: [ARV, CAM], covers: [ARV, CAM], gate: "GameNGen-style model on your own toon scene; action-following and drift measured"}
+  DIST:  {name: Few-step distillation, track: worlds, conf: G, needs: [FM, ARV, GPU], gate: "Distill to 4 then 1-2 steps (DMD or consistency); hit preset FPS at 256-360p"}
+  MEM:   {name: World-model memory, track: worlds, conf: G, needs: [AWM, CAM], gate: "Pose-indexed memory retrieval; out-and-back revisit consistency with and without"}
+  ENG:   {name: Engine runtime, track: worlds, conf: E, needs: [NPR, RAST], covers: [RAST, NPR], gate: "Engine runtime with input, G-buffer export, measured input-to-photon latency"}
+  HYB:   {name: Hybrid explicit plus neural worlds, track: worlds, conf: G, needs: [STG, AWM, ENG], gate: "Explicit geometry + neural stylization pass vs a pure video world model"}
+  PHYS:  {name: Physics for interactivity, track: worlds, conf: G, needs: [GS], gate: "PBD cloth in Taichi or Warp driving Gaussians; stylized squash-and-stretch"}
+  WEVAL: {name: World-model evaluation, track: worlds, conf: G, needs: [AWM, PMET], gate: "Eval harness (action-following, revisit, drift, flicker) + 10-person blind test"}
+  DATA:  {name: Data engine and data ethics, track: worlds, conf: G, needs: [NPR, CAM, ENG], gate: "20 h of toon trajectories + pseudo-label pipeline + datasheet with license status"}
+  RTW:   {name: Real-time anime world, track: worlds, conf: G, needs: [DIST, MEM, AIM, ENG, DATA], gate: "Public build at >=24 FPS, 5-minute walkthrough, 30 external users"}
+  HAPW:  {name: Multisensory world with touch, track: worlds, conf: G, needs: [HAP2, AWM, ENG], gate: "Generated vibrotactile response to in-world contact; measured latency and congruence study"}
+  PERC:  {name: Perception-driven optimization, track: worlds, conf: G, needs: [PMET, AIM, WEVAL], gate: "Perceptual loss or metric for lines and flat color validated against human data"}
+  RES:   {name: Research contribution, track: worlds, conf: G, needs: [WEVAL, ARV], gate: "Workshop-grade tech report reviewed by a mentor and a stranger"}
