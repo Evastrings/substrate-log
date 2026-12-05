@@ -104,7 +104,7 @@ print(characters)
 # OR 
 
 # for character in characters:
-#     while(character['energy'] > character['expenditure']):
+#     while(character['energy'] >= character['expenditure']):
 #         train_character(character)
 #     print(character)
 

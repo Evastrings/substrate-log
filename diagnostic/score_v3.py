@@ -1,4 +1,4 @@
-# start 21:03
+# start 13:54
 
 # rules
 #1. accepts no duplicates and skips over the line which is counted

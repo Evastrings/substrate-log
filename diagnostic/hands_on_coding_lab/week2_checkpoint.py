@@ -25,45 +25,11 @@ def train_character(character):
 
 
 
-# for character in characters:
-#     character['next_training_cost'] = 20 + (5 * character['training_count'])
-#     print(character['name'])
-#     while(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters)):
-#         train_character(character)
-#         # break
-
-# print("======FINAL STATE AFTER SIMULATION======")
-# print(characters)
-# print(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters))
-
-# for character in characters:
-#     character['next_training_cost'] = 20 + (5 * character['training_count'])
-#     print(character['name'])
-#     while(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters)):
-#         train_character(character)
-#         break
-
-# print("======FINAL STATE AFTER SIMULATION======")
-# print(characters)
-# print(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters))
-
-# for character in characters:
-#     character['next_training_cost'] = 20 + (5 * character['training_count'])
-#     print(character['name'])
-#     while(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters)):
-#         train_character(character)
-        
-        
-
-# print("======FINAL STATE AFTER SIMULATION======")
-# print(characters)
-# print(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters))
 
 
 for character in characters:
     character['next_training_cost'] = 20 + (5 * character['training_count'])
     print(character['name'])
-    # while(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters)):
     while(character['energy'] >= character['next_training_cost']):
         train_character(character)
         
@@ -71,19 +37,7 @@ for character in characters:
 
 print("======FINAL STATE AFTER SIMULATION======")
 print(characters)
-print(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters))
 
-
-# for character in characters:
-#     character['next_training_cost'] = 20 + (5 * character['training_count'])
-#     print(character['name'])
-#     while(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters)):
-#         train_character(character)
-        
-
-# print("======FINAL STATE AFTER SIMULATION======")
-# print(characters)
-# print(any(characterr['energy'] >= characterr['next_training_cost'] for characterr in characters))
 
 
 # Your mission:

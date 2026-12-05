@@ -1,5 +1,5 @@
 import math
-# rounds of colors to 2 dp 
+# rounds of colors to int
 
 def mix_light(c1, c2):
     return tuple(min(255, (a1 + a2)) for a1, a2 in zip(c1, c2))

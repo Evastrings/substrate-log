@@ -46,7 +46,7 @@ append_row(filename, rows[1])
 
 assert  load_rows(filename) == [[1, "naruto", 220, "action"], [2, "bleach", 366, "action"]], "append_row failed to append(row[0]) and row [1]"
 
-save_rows(filename, [3, "to_be_hero_X", 7, "action"])
+save_rows(filename, [[3, "to_be_hero_X", 7, "action"]])
 assert load_rows(filename) == [[3, "to_be_hero_X", 7, "action"]], "save rows failed to write tbhx anime to the file"
 
 

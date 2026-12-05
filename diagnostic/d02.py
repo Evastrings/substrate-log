@@ -27,6 +27,9 @@ def fibonacci_nth_term(n):
 
 
 def fibonacci_recursion_nth_term(n):
+    """
+    Uses recursion to return the nth term of a fibonacci 
+    """
     if not isinstance(n, int):
         return 'Invalid Integer'
     if (n < 1):

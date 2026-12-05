@@ -48,12 +48,11 @@ def top_words(text, n = 3):
 
 
 
-print(top_words("Go, go, GO! stop. Stop? wait", 4))
-
 assert top_words("Go, go, GO! stop. Stop? wait") == [("go", 3), ("stop", 2), ("wait", 1)], "assertion failed"
 assert top_words("Go, go, GO! stop. Stop? wait", 2) == [('go', 3), ('stop', 2)], "assertion when n=2 failed"
 assert top_words("!!!") == [], "assertion for !!! failed"
 assert top_words("## &&&", 4) == [], "assertion failed for ## &&&"
+
 try:
     top_words(123)
 except TypeError as e:
@@ -62,7 +61,7 @@ else:
     raise AssertionError("top_words function did not raise TypeError")
 
 print("ALL TEST PASS")
-# Stop: 19:11
+# Stop: 19:21
 
 
 # test_dict = {

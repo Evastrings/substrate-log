@@ -16,7 +16,6 @@ def palindrome_checker(string):
     for i in range(1, len(string) + 1):
         rev_string += string[-i]
 
-    print(rev_string)
     return string == rev_string
 
 word = "A man, a plan, a canal: Panama"
@@ -27,6 +26,6 @@ print(palindrome_checker(word))
 wd = 'cat'
 print(palindrome_checker(wd))
 
-# 9 mins
+# 8 mins 28 secs
 
 

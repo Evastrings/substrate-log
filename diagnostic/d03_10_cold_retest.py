@@ -9,9 +9,12 @@
 # RULES:
 #1 returns the top words in lower case
 #2 incase of a tie, returns the word that comes first in the original order
-# doesn't counts accepts non alphanumeric characters
-# returns [] for non alphanumeric letters
-# skips empty string
+#3 doesn't counts accepts non alphanumeric characters
+#4 returns [] for non alphanumeric letters
+#5 skips empty string
+#6 returns top 3 words in a sentence
+#6 raise type error for invalid strings
+#7
 
 t1 = "The cat and the hat." #[('the', 2), ('cat', 1), ('and', 1)]
 t2 = "The cat sat" #[('the', 1), ('cat', 1), ('sat', 1)]
@@ -28,7 +31,6 @@ def normalise_list(word_list):
     return [normalise_word(w) for w in word_list]
 
 def top_words(sentence):
-    # count = 0
     top_words_dict = {}
     if not isinstance(sentence, str):
         raise TypeError("Sentence must be string")

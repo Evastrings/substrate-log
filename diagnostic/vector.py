@@ -101,7 +101,6 @@ if __name__ == '__main__':
     ra_vec = [3, 0, 9, 8, 7]
     a_minus_proj = [0, 4]
 
-    # assert dot([1, 2], [3, 4]) == 11, "dot product failed"
 
     d = [0, 0, 0, 0]
 

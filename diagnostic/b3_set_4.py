@@ -90,7 +90,6 @@ assert np.array_equal(pixel_coords(*(np.shape(img))), P_hand), "pixel_coords fai
 assert np.array_equal(forward_map(img, S), np.array([[1, 0, 2, 0, 3], [0, 0, 0, 0, 0], [4, 0, 5, 0, 6]])), "forward_map failed to give np.zeros((3, 2)) for R_90CCW transformation img"
 
 assert np.array_equal(forward_map(img2, S), np.array([[4]]))
-print(num_zero(forward_map(img, S)))
 assert num_zero(forward_map(img, S)) == 9, "num_zero failed to count num of zeros in output"
 
 try:
@@ -103,8 +102,14 @@ else:
 
 print("ALL TEST PASS")
 
+# Holes appear when scaling by 2 because scaling increases the number of pixel slot
+# fixes 
 # start 20:22
 # stop 20:32
+
+#P5
+#start 20:37
+#stop 20:46
 
 
 

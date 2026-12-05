@@ -1,16 +1,16 @@
-# start 18:05
+# start 18:25
 
 # RULES: 
 # format 
 #no, rule, test, code, expected output
-#1 No blank lines, if len(line_list) != 2, is_invalid(['']), True (it doesn't bother trying the second condition since len(['']) != 2 is True)
-#2 No floats, doesn't accept string as score, , try: int(line_list) except returns True
-#3 doesn't accept extra values, ensures only name, score, if len(line_list) != 2, is_invalid([sam,64,extra]), is_invalid returns True
-#4 doesn't accept empty name, if line_list[0] == '', line_list = [, 60], if line_list[0] == '', returns True
-#5 no duplicates, accepts only the first version, other types with the same names are skipped, if name in file dict: continue, skipped += 1
-#6 in case of a tie, it returns which name came first in the original order
+#1 No blank lines, if len(line_list) != 2, is_invalid(['']), True (it doesn't bother trying the second condition since len(['']) != 2 is True), main assert line 87
+#2 No floats, doesn't accept string as score, , try: int(line_list[1]) except returns True, is_invalid(['mei', '72.5']), True, main assert line 87
+#3 doesn't accept extra values, ensures only name, score, if len(line_list) != 2, is_invalid(['sam','64','extra']), is_invalid returns True, main assert line 87
+#4 doesn't accept empty name, if line_list[0] == '', line_list = [, 60], if line_list[0] == '', returns True, main assert line 87
+#5 no duplicates, accepts only the first version, other types with the same names are skipped, if name in file dict: continue, skipped += 1, if name in file_dict: skipped += 1, continue, line 38-40
+#6 in case of a tie, it returns which name came first in the original order, sorted(dictionary), gives the same dictionary order if there's a tie, ;line 51
 #7 raises Value error for blank file or broken lines, if scores == [], expect a raised ValueError("Invalid or empty file")
-#8 prints a friendly message to the user by catching file not found error for files that doesn't exist to the user
+#8 prints a friendly message to the user by catching file not found error for files that doesn't exist to the user, except FileNotFound: print("sorry your file doesn't exist"), calling code block 4, run output line 4
 
 
 def is_invalid(line_list):
@@ -101,4 +101,4 @@ else:
     raise AssertionError("read_file failed to raise Value error for empty file")
 
 print("ALL TEST PASS")
-# stop 18:15
+# stop 18:30

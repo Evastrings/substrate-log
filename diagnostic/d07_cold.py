@@ -50,7 +50,7 @@ except ValueError as e:
 else:
     raise AssertionError("BankAccount failed to raise ValueError for depositing negative amount")
 
-assert me.balance == 0, "assert withdrawing 5000 failed"
+assert me.balance == 0, "assert depositing -10000 failed"
 
 try:
     me.withdraw(-30000)
@@ -59,7 +59,7 @@ except ValueError as e:
 else:
     raise AssertionError("BankAccount failed to raise ValueError for withdrawing negative amount")
 
-assert me.balance == 0, "assert withdrawing 5000 failed"
+assert me.balance == 0, "assert me.withdraw(30000) failed"
 
 try:
     me.withdraw(10000)
@@ -68,7 +68,7 @@ except ValueError as e:
 else:
     raise AssertionError("BankAccount failed to raise ValueError for withdrawing more than balance")
 
-assert me.balance == 0, "assert withdrawing 5000 failed"
+assert me.balance == 0, "assert me.withdraw(10000) failed"
 
 print("ALL TEST PASS")
 # stop 16:25

@@ -44,9 +44,9 @@ print("ALL TEST PASS")
 
 # Task 3: one sentence on what you actually observed mixing in watercolor and on a screen. 
 
-# when I mixed red and blue water colors I got purple color but when I mixed red and blue on screen, I got black instead
-# when I mixed red and yellow colors, I got orange, but when I mixed red and yellow on screen, I got red instead
-# when I mixed blue and yellow  colors, I got green, but when I mixed blue an yellow on screen, I got black instead
+# When I mixed red and blue watercolors I got purple, but my multiply model gives black, because the zero in the unfilled channels wipes that channel to 0 after multiplication.
+# When I mixed red and yellow watercolors I got orange, but my multiply model gives red, because both colors had the red channel filled, while the unfilled channels in each color gets wiped to 0 after multiplication.
+# When I mixed blue and yellow watercolors I got green, but my multiply model gives black, because the zero in the unfilled channels wipes that channel to 0 after multiplication.
 # stop 9:11
 
 

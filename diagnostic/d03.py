@@ -40,22 +40,6 @@ def word_counter(string):
                 first_c = counter
             counted_words.append(word)
 
-
-
-
-
-            # for word_count in split_string:
-            #     if word == word_count:
-            #         counter += 1
-
-        # if counter > first_c:
-        #     third_c = second_c
-        #     third_highest_word = sec_highest_word
-        #     sec_highest_word = highest_word
-        #     highest_word = word
-        #     second_c = first_c
-        #     first_c = counter
-
     result = [highest_word, sec_highest_word, third_highest_word]
 
     return result
