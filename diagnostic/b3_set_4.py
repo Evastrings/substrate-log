@@ -84,14 +84,13 @@ def num_zero(img_output):
 
 assert np.array_equal(pixel_coords(2, 3), P_hand), "pixel_coords failed to give P_hand for 2, 3"
 assert np.array_equal(pixel_coords(1, 1), np.array([[0], [0]])), "pixel_coords failed to give [[0], [0]]"
-# assert np.array_equal(forward_map(P_hand, S), np.array([[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]])), "forward_map failed to give np.zeros((3, 5)) for S scaling"
-assert np.array_equal(forward_map(img, R_90_ccw), np.array([[4, 1], [5, 2], [6, 3]])), "forward_map failed to give np.zeros((3, 2)) for R_90CCW transformation"
+assert np.array_equal(forward_map(img, R_90_ccw), np.array([[4, 1], [5, 2], [6, 3]])), "forward_map failed to give nnp.array([[4, 1], [5, 2], [6, 3]])) for R_90CCW image transformation"
 assert np.array_equal(pixel_coords(*(np.shape(img))), P_hand), "pixel_coords failed to give P_hand for img"
-assert np.array_equal(forward_map(img, S), np.array([[1, 0, 2, 0, 3], [0, 0, 0, 0, 0], [4, 0, 5, 0, 6]])), "forward_map failed to give np.zeros((3, 2)) for R_90CCW transformation img"
+assert np.array_equal(forward_map(img, S), np.array([[1, 0, 2, 0, 3], [0, 0, 0, 0, 0], [4, 0, 5, 0, 6]])), "forward_map failed to give np.array([[1, 0, 2, 0, 3], [0, 0, 0, 0, 0], [4, 0, 5, 0, 6]])) for S scaling transformation img"
 
 assert np.array_equal(forward_map(img2, S), np.array([[4]]))
 assert num_zero(forward_map(img, S)) == 9, "num_zero failed to count num of zeros in output"
-
+# 15 slots, 6 pixels, 9 holes which is the same as P1
 try:
     forward_map(S, P_hand)
 except ValueError as e:
@@ -100,21 +99,26 @@ else:
     raise AssertionError("forward map failed to raise ValueError for a non 2x2 matrix")
 
 
+# Holes appear when scaling by 2 because scaling increases the number of pixel slot. The image has 6 pixels, the output has 15 slots
+# each of the pixels land in exactly one slot in the output, that then leave us with 9 empty slots.
+#P5
+
 print("ALL TEST PASS")
 
-# Holes appear when scaling by 2 because scaling increases the number of pixel slot
-# fixes 
-# start 20:22
-# stop 20:32
-
-#P5
-#start 20:37
-#stop 20:46
+#start 12:35
+#stop 12:45
 
 
 
 
 
+
+
+
+
+#dead code, remove later
+
+# assert np.array_equal(forward_map(P_hand, S), np.array([[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]])), "forward_map failed to give np.zeros((3, 5)) for S scaling"
 
 # test = np.array([['a', 'b', 'c'], ['d', 'e', 'f']])
 
