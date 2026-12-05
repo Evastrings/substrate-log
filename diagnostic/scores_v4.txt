@@ -1,0 +1,10 @@
+rui,70
+kai,88
+tomo,88
+rui,90
+,60
+mei,72.5
+ola,abc
+
+sam,64,extra
+nia,54

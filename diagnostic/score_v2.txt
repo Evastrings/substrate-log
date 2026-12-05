@@ -1,0 +1,9 @@
+ada,90
+bo,
+cy,abc
+dee,85
+ada,40
+eve, 72
+
+fin,100,3
+gus,100

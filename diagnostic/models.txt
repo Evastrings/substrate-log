@@ -1,0 +1,14 @@
+"""
+!!!
+chatgpt, 22
+
+claude, 26
+grok, 25
+
+gemini, 23
+
+deepseek, 24
+
+claude, 1000
+
+niji, 15

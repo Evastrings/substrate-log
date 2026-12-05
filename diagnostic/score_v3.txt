@@ -1,0 +1,11 @@
+mika,72
+ola,88
+mika,95
+bo,x
+,60
+ola
+tunde,88.5
+kemi,64,extra
+
+zed,88
+abe,70

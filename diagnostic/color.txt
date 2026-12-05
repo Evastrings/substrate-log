@@ -1,0 +1,15 @@
+red, 23
+cyan, 7
+
+milky
+
+the black cat jumped
+
+grey 50.5
+green, 15
+whit 20
+
+12
+
+white, 10
+black, 30
