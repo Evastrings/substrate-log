@@ -76,9 +76,10 @@ def forward_map(img, M):
 
 
 assert np.array_equal(forward_map(img, M2), np.array([[1, 2, 0, 0], [0, 3, 4, 0], [0, 0, 5, 6]])), "forward_map(img, M2) failed to give [[1, 2, 0, 0], [0, 3, 4, 0], [0, 0, 5, 6]]"
-assert np.array_equal(forward_map(img_1x1, M2), np.array([[5]])), "forward_map(img_1x2, M2) failed to give [[5]]"
+assert np.array_equal(forward_map(img_1x1, M2), np.array([[5]])), "forward_map(img_1x1, M2) failed to give [[5]]"
 assert np.array_equal(forward_map(img, M1), np.array([[5, 6], [3, 4], [1, 2]])), "forward_map(img, M1) failed to give [[5, 6], [3, 4], [1, 2]]"
 assert np.array_equal(forward_map(img_1x1, M1), np.array([[5]])), "forward_map(img_1x1, M1) failed to give [[5]]"
+assert img.dtype == (forward_map(img, M2)).dtype, "image dtype == output dtype failed"
 
 try:
     forward_map(img, img)
@@ -88,8 +89,8 @@ else:
     raise AssertionError("forward_map failed to raise Value error for img x img")
 print("ALL TEST PASS")
 
-# start 17:48
-# stop 17:58
+# start 18:07
+# stop 18:10
 
 
 
