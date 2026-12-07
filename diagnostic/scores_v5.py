@@ -67,6 +67,6 @@ except FileNotFoundError:
 
 # ASSERTION BLOCK
 
-assert read_file('scOres_v5.txt') == (78.0, 'tobi', 7), "read_file failed to read score_v5.txt"
+assert read_file('scores_v5.txt') == (78.0, 'tobi', 7), "read_file failed to read score_v5.txt"
 
 print("AlL TEST PASS")
