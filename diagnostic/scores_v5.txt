@@ -1,0 +1,11 @@
+rin,72
+tobi,88
+
+mara,91.5
+sol,abc
+tobi,60
+eli,88
+,45
+bo,70,extra
+ava,64
+juno
