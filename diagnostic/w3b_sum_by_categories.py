@@ -97,6 +97,6 @@ print("ALL TEST PASS")
 # print(sum_by_category(empty_list))
 
 
-print(sorted([("bus", 35), ("food", 35), ("rent", 20), ("gym", 9)]))
+# print(sorted([("bus", 35), ("food", 35), ("rent", 20), ("gym", 9)]))
 
-print(sorted([("rent", 20), ("food", 35), ("bus", 35), ("gym", 9)]))
+# print(sorted([("rent", 20), ("food", 35), ("bus", 35), ("gym", 9)]))

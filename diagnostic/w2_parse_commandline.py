@@ -1,3 +1,16 @@
+message = (
+    "Invalid command was entered, these are the valid commands: ['add', 'list', 'delete', 'total', 'summary', 'help', 'quit']\n"
+    "Examples:\n"
+    "add: add naruto 220 shonen\n"
+    "delete: delete 3\n"
+    "total: total or total shonen\n"
+    "list: list\n"
+    "summary: summary\n"
+    "help: help\n"
+    "quit: quit\n"
+
+)
+
 def parse_command(line):
     valid_command = ['add', 'list', 'delete', 'total', 'summary', 'help', 'quit']
     argument_count = {
@@ -43,8 +56,6 @@ def parse_command(line):
     
     if len(args) not in argument_count[command]:
         raise ValueError(f"{command_format[command]}")
-
-
         
     return (command, args)
 
@@ -57,30 +68,48 @@ assert parse_command('list') == ('list', []), "parse command 'list' failed"
 assert parse_command('delete 3') == ('delete', ['3']), "parse command 'delete 3' failed"
 assert parse_command('total shonen') == ('total', ['shonen']), "parse command 'total shonen' failed"
 assert parse_command('total') == ('total', []), "parse command 'total' failed"
+assert parse_command('add steins-gate 23 psychological') == ('add', ['steins-gate', '23', 'psychological']), "parse steins gate failed"
+
+
 try:
-    assert parse_command('dance') == ('list', []), "parse command 'list' failed"
+    parse_command('dance')
 except ValueError as e:
-    assert str(e) == (f"Invalid command was entered, these are the valid commands: {valid_command}\nExamples:\n{invalid_command_message}")
+    assert str(e) == message
+
 else:
     raise AssertionError("parse_command failed to raise ValueError for invalid command 'dance")
 
 try:
-    assert parse_command('delete') == ('list', []), "parse command 'list' failed"
+    parse_command('delete')
 except ValueError as e:
-    assert str(e) == (f"{command_format[command]}")
+    assert str(e) == "delete <id>"
 else:
     raise AssertionError("parse_command failed to raise ValueError for invalid command 'delete")
 
+
 try:
-    assert parse_command('total a b') == ('list', []), "parse command 'list' failed"
+    parse_command('total a b')
 except ValueError as e:
-    assert str(e) == (f"{command_format[command]}")
+    assert str(e) == "total or total <genre>"
 else:
     raise AssertionError("parse_command failed to raise ValueError for invalid format 'total a b")
-assert parse_command(list) == ('list', []), "parse command 'list' failed"
-assert parse_command(list) == ('list', []), "parse command 'list' failed"
-# start 9:11
-# stop 9:31
+
+try:
+    parse_command('')
+except ValueError as e:
+    assert str(e) == "empty or spaces only lines not allowed"
+else:
+    raise AssertionError("parse command failed ro raise assertion error for empty string")
+
+try:
+    parse_command('                       ')
+except ValueError as e:
+    assert str(e) == "empty or spaces only lines not allowed"
+else:
+    raise AssertionError("parse command failed ro raise assertion error for space only lines")
+print("ALL TEST PASS")
+# start 16:05
+# stop 16:25
 
 
 
