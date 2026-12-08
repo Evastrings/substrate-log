@@ -20,15 +20,11 @@ def sum_by_category(pairs):
 
     for pair in pairs:
         category_dict[pair[0]] = category_dict.get(pair[0], 0) + pair[1]
-    for key in category_dict.items():
-        
-        result.append(key)
+    for sum_pair in category_dict.items():
+        result.append(sum_pair)
 
     return result
 
-print(sum_by_category(test_pairs))
-# 0, −4, 2.5, "7"
-print(sum_by_category(empty_list))
 def test_rule1():
     assert sum_by_category(empty_list) == [], "emptylisit failed to give []"
 
@@ -84,3 +80,9 @@ print("ALL TEST PASS")
 # stop 14:25
 
 # completed the asserts at 14:42
+
+
+
+# print(sum_by_category(test_pairs))
+# # 0, −4, 2.5, "7"
+# print(sum_by_category(empty_list))
