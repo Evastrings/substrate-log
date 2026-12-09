@@ -1,3 +1,12 @@
+# rules
+#1 add takes 3 arguments
+#2 total takes a genre or no arguments
+#3 list, summary, help, quit takes 0 arguments
+#4 delete takes 1 argument
+#5 accepts only one word anime, animes with more that one word should be joined with hyphen or underscore
+#6 returns the format incase of wrong command format
+#7 returns list of commands with examples incase of wrong comand
+#8 raises ValueError for emptylist or blank spaces
 message = (
     "Invalid command was entered, these are the valid commands: ['add', 'list', 'delete', 'total', 'summary', 'help', 'quit']\n"
     "Examples:\n"
@@ -14,13 +23,13 @@ message = (
 def parse_command(line):
     valid_command = ['add', 'list', 'delete', 'total', 'summary', 'help', 'quit']
     argument_count = {
-        'add': [3],
-        'delete': [1],
-        'total': [0, 1],
-        'list': [0],
-        'summary': [0],
-        'help': [0],
-        'quit': [0]
+        'add': [3], #rule 1
+        'delete': [1], #rule 4
+        'total': [0, 1],#rule 2
+        'list': [0], #rule 3
+        'summary': [0],#rule 3
+        'help': [0],#rule 3
+        'quit': [0] #rule 3
     }
 
     command_format = {
@@ -31,7 +40,7 @@ def parse_command(line):
         'summary': 'summary',
         'help': 'help',
         'quit': 'quit'
-    }
+    } #rule 6
     command_examples = {
         'add': 'add naruto 220 shonen',
         'delete': 'delete 3',
@@ -41,7 +50,7 @@ def parse_command(line):
         'help': 'help',
         'quit': 'quit'
     }
-    invalid_command_message = ''
+    invalid_command_message = '' #rule 7
     for key, val in command_examples.items():
         invalid_command_message += key + ': ' + val + '\n'
     
@@ -63,14 +72,15 @@ def parse_command(line):
 
 
 
-# list, delete 3, total shonen, total, dance, delete and total a b
+#rule 1, 2, 3 and 4 test
 assert parse_command('list') == ('list', []), "parse command 'list' failed"
 assert parse_command('delete 3') == ('delete', ['3']), "parse command 'delete 3' failed"
 assert parse_command('total shonen') == ('total', ['shonen']), "parse command 'total shonen' failed"
 assert parse_command('total') == ('total', []), "parse command 'total' failed"
+# test 5
 assert parse_command('add steins-gate 23 psychological') == ('add', ['steins-gate', '23', 'psychological']), "parse steins gate failed"
 
-
+#rule 7 test
 try:
     parse_command('dance')
 except ValueError as e:
@@ -79,6 +89,7 @@ except ValueError as e:
 else:
     raise AssertionError("parse_command failed to raise ValueError for invalid command 'dance")
 
+#rule 6 test
 try:
     parse_command('delete')
 except ValueError as e:
@@ -86,7 +97,7 @@ except ValueError as e:
 else:
     raise AssertionError("parse_command failed to raise ValueError for invalid command 'delete")
 
-
+#rule 6 test
 try:
     parse_command('total a b')
 except ValueError as e:
@@ -94,6 +105,7 @@ except ValueError as e:
 else:
     raise AssertionError("parse_command failed to raise ValueError for invalid format 'total a b")
 
+# rule 8 test
 try:
     parse_command('')
 except ValueError as e:
@@ -101,6 +113,7 @@ except ValueError as e:
 else:
     raise AssertionError("parse command failed ro raise assertion error for empty string")
 
+# rule 8 test
 try:
     parse_command('                       ')
 except ValueError as e:
@@ -108,8 +121,8 @@ except ValueError as e:
 else:
     raise AssertionError("parse command failed ro raise assertion error for space only lines")
 print("ALL TEST PASS")
-# start 16:05
-# stop 16:25
+# start 17:00
+# stop 17:30
 
 
 
