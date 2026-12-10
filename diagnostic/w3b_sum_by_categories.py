@@ -3,6 +3,8 @@
 #2 any amount not whole number > 0 raises error
 #3 must accept only int, not float or str as amount or else raise ValueError
 #4 must accept only str as categories else raise ValueError
+#5 returns the sum of list pairs by category from highest to lowest
+#6 in cases of a tie, it returns the tie values in alphabetical order
 
 test_pairs = [("rent", 20), ("food", 30), ("bus", 12), ("food", 5), ("bus", 23), ("gym", 9)]
 test_pairs_2 = [("soap",18), ("tea",12), ("data",30), ("gym",5), ("tea",18)]
@@ -30,20 +32,20 @@ def sum_by_category(pairs):
     for sum_pair in category_dict.items():
         result.append(sum_pair)
 
-    alphabetical_sort = sorted(result)
+    alphabetical_sort = sorted(result) #rule 6
 
-    sorted_result = sorted(alphabetical_sort, key=lambda item: item[1], reverse=True)
-    # sorted_result = sorted(result)
+    sorted_result = sorted(alphabetical_sort, key=lambda item: item[1], reverse=True) #rule 5
+    
 
     return sorted_result
 
 def test_rule1_emptylist(): #rule 1
     assert sum_by_category(empty_list) == [], "emptylisit failed to give []"
 
-def test_rule2_3_sort_alphabetical():# rule 2 and 3
+def test_rule2_3_5_6_sort_alphabetical():# rule 2 and 3
     assert sum_by_category(test_pairs) == [("bus", 35), ("food", 35), ("rent", 20), ("gym", 9)], "test_pairs failed"
 
-def test_pair_2_rule_2_3_sort_alphabetical(): # rule 2 and 3
+def test_pair_2_rule_2_3_5_6_sort_alphabetical(): # rule 2 and 3
     assert sum_by_category(test_pairs_2) == [('data', 30), ('tea', 30), ('soap', 18), ('gym', 5)], "test_pairs_2 failed"
 
 def test_rule_2_negative_and_0(): # rule 2
@@ -85,8 +87,8 @@ def test_rule_4_int_ccategory(): #rule 4
         raise AssertionError("sum_by_category failed to raise ValueError for int category")
 
 test_rule1_emptylist()
-test_rule2_3_sort_alphabetical()
-test_pair_2_rule_2_3_sort_alphabetical()
+test_rule2_3_5_6_sort_alphabetical()
+test_pair_2_rule_2_3_5_6_sort_alphabetical()
 test_rule_2_negative_and_0()
 test_rule_3_string_and_float()
 test_rule_4_int_ccategory()

@@ -1,4 +1,4 @@
-# Upgrade Lucky Cyan's Character State Engine into a system capable of managing and training multiple characters.
+# Exercise 5 week 3
 
 characters = [
     {
@@ -72,19 +72,32 @@ def calculate_training_cost(character):
 def can_train(character):
     return character['energy'] < calculate_training_cost(character)
 
-def train_character(character):
-    expenditure = calculate_training_cost(character)
+# def train_character(character):
+    # expenditure = calculate_training_cost(character)
     
-    if can_train(character):
-        print("Training Failed")
-    else:
-        print("Training Successful")
-        character['energy'] -= expenditure
-        character['training_count'] += 1
-        character['level'] += 0.2
-        character['level'] = round(character['level'], 2)
+    # if can_train(character):
+    #     print("Training Failed")
+    # else:
+    #     print("Training Successful")
+    #     character['energy'] -= expenditure
+    #     character['training_count'] += 1
+    #     character['level'] += 0.2
+    #     character['level'] = round(character['level'], 2)
 
-        character['expenditure'] = calculate_training_cost(character)
+    #     character['expenditure'] = calculate_training_cost(character)
+def train_character(character):
+    cost = calculate_training_cost(character)
+
+    if not can_train(character):
+        return False
+
+    character["energy"] -= cost
+    character["training_count"] += 1
+    character["level"] = round(
+        character["level"] + 0.2, 2
+    )
+
+    return True
 
 for character in characters:
     display_character(character)
@@ -97,13 +110,19 @@ print(characters)
 
 def simulate_training(characters):
     i = 0
-    while not (all(ch['energy'] < ch['expenditure'] for ch in characters)):
-        # print(f"THIS IS I{i}")
-        if i == len(characters):
-            i = 0
+    while any(can_train(character) for character in characters):
+      for character in characters:
+        if can_train(character):
+            train_character(character)
+    # while not (all(ch['energy'] < ch['expenditure'] for ch in characters)):
+    #     # print(f"THIS IS I{i}")
+    #     if i == len(characters):
+    #         i = 0
 
-        train_character(characters[i])
-        i += 1
+    #     train_character(characters[i])
+    #     i += 1
+
+  
     # print(characters)
 
 
