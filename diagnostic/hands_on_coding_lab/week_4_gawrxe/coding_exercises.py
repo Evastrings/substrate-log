@@ -59,3 +59,47 @@ print(cyan)
 # [ ] Exercise 6: Multiple characters
 
 # Save a list containing at least three character dictionaries into JSON. Load it and display each character's name and energy.
+
+characters = [
+    {
+        "name": "Queen",
+        "energy": 70,
+        "level": 2,
+        "abilities": ["Summoning", "Alteration"],
+        "training_count": 0,
+        "expenditure": 0
+    },
+    {
+        "name": "Hero X",
+        "energy": 100,
+        "level": 1,
+        "abilities": ["Dimensional Travel", "2D to 3D", "3D to 2D"],
+        "training_count": 0,
+        "expenditure": 0
+    },
+    {
+        "name": "Nice",
+        "energy": 30,
+        "level": 10,
+        "abilities": ["Flight", "Enhanced Speed"],
+        "training_count": 0,
+        "expenditure": 0
+    },
+    {
+        "name": "Lucky Cyan",
+        "energy": 100,
+        "level": 7,
+        "abilities": ["Trust", "Good luck"],
+        "training_count": 0,
+        "expenditure": 0
+    }
+]
+
+with open('characters_list.json', 'w') as f:
+    json.dump(characters, f, indent=4)
+
+with open('characters_list.json', 'r') as f:
+    loaded_characters = json.load(f)
+
+for charac in loaded_characters:
+    print(f"Name: {charac['name']}\n Energy: {charac['energy']}")
