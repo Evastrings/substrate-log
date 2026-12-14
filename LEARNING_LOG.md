@@ -9,3 +9,6 @@ Nailed down that pivot *positions* are invariant but pivot *values* depend on th
 Next: formalize free variables = unknowns − rank, then span/independence.
 
 <!-- Add new entries above this line, most recent first -->
+
+**2026-12-13** — Python: File Handling
+json.dump() writes JSON data to a file-like object and returns None; json.load() reads JSON data from a file-like object and returns the corresponding Python object. That object could be a dictionary, list, string, number, Boolean, or None—not necessarily a dictionary.
