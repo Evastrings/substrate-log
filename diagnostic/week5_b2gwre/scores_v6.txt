@@ -1,0 +1,12 @@
+remi,95
+milo,74
+
+dana,91.5
+lio,high
+amal,95
+milo,99
+,97
+kofi,88,extra
+juno
+sefa,80
+tess,61
