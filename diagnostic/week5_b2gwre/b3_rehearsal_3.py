@@ -1,8 +1,12 @@
 import numpy as np
 
 img = np.array([[7, 2, 9], [4, 8, 1]])
+
+img_1x1 = np.array([[7]])
 M1 = [[-1, 0], [0, 2]]
 M2 = [[1, 1], [0, 1]]
+
+img_str = np.array([['m', 'a', 'k'], ['i', 's', 'e']])
 
 def pixel_coordinate(image):
     P = []
@@ -56,6 +60,18 @@ def forward_map(image, M):
 
 # print(pixel_coordinate(img))
 
-assert np.array_equal(forward_map(img, M1), np.array([[9, 2, 7], [0, 0, 0], [1, 8, 4]]))
+assert np.array_equal(forward_map(img, M1), np.array([[9, 2, 7], [0, 0, 0], [1, 8, 4]])), "M1 X image failed"
+assert np.array_equal(forward_map(img, M2), np.array([[7, 2, 9, 0], [0, 4, 8, 1]])), "M2 X image failed"
 
+assert np.array_equal(forward_map(img_1x1, M1), np.array([[7]])), "M1 x image1x1 failed"
+assert np.array_equal(forward_map(img_1x1, M2), np.array([[7]])), "M2 x image1x1 failed"
+
+assert np.array_equal(forward_map(img_str, M1), np.array([['k', 'a', 'm'], ['', '', ''], ['e', 's', 'i']]))
+try:
+    forward_map(img, img)
+except ValueError as e:
+    assert str(e) == "M must be 2x2"
+else:
+    raise AssertionError("forward_map failed to raise ValueError for a non 2x2 matrix")
 print("ALL TEST PASS")
+
