@@ -1,7 +1,7 @@
 class Tank():
     def __init__(self, capacity):
         if not isinstance(capacity, int):
-            raise TypeError("Capacity must be an int")
+            raise TypeError("Capacity must be an int") #rule 10
         if capacity <= 0: #rule 9
             raise ValueError("Capacity must be greater than 0")
         self.capacity = capacity
@@ -26,9 +26,9 @@ class Tank():
         if n <= 0:
             raise ValueError("n must be greater than 0") #rule 5
         if (self.level - n) < 0:
-            raise ValueError("Cannot drain more than current level") #rule 
+            raise ValueError("Cannot drain more than current level") #rule 7
         self.level -= n #rule 3
-# code finish: 21:47
+
 
 # TEST ASSERTS
 my_tank = Tank(12)
@@ -97,7 +97,7 @@ try:
 except ValueError as e:
     assert str(e) == "n must be greater than 0"
 else:
-    raise AssertionError("fill failed to raise ValueError for number above 0")
+    raise AssertionError("fill failed to raise ValueError for 0")
 
 assert my_tank.level == 5, "level is not 5 after fill 0" #rule 8
 
@@ -106,7 +106,7 @@ try:
 except ValueError as e:
     assert str(e) == "n must be greater than 0"
 else:
-    raise AssertionError("drain failed to raise ValueError for number above 0")
+    raise AssertionError("drain failed to raise ValueError for 0")
 
 assert my_tank.level == 5, "level is not 5 after drain 0" #rule 8
 
@@ -139,7 +139,7 @@ else:
     raise AssertionError("ValueError was not raised for draining 7 from 5")
 
 
-assert my_tank.level == 5, "drain 7 failed, level is not 5" #rule 8
+assert my_tank.level == 5, "drain 7 failed, level is not 5" #rule 7
 
 try:
     my_tank.fill(14)
@@ -154,6 +154,6 @@ assert my_tank.level == 5, "fill 14 failed, level is not 5" #rule 8
 print("ALL TEST PASS")
 
 
-# start 22:19
-# stop 22:39
+# start 17:15
+# stop 17:25
 
