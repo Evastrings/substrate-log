@@ -1,0 +1,159 @@
+class Lots():
+    def __init__(self, spaces):
+        if not isinstance(spaces, int):
+            raise TypeError("Spaces must be an int") # rule 2
+        if spaces <= 0:
+            raise ValueError("Spaces must be whole number above 0") # rule 1
+        self.spaces = spaces
+        self.parked = 0
+
+    def park(self, n):
+        if not isinstance(n, int):
+            raise TypeError("n must be an int") # rule 4
+        if n <= 0:
+            raise ValueError("n must be whole number above 0") # rule 3
+        if (self.parked + n) > self.spaces:
+            raise ValueError("parked cars cannot be more than spaces") #rule 7
+        self.parked += n # rule 5
+
+    def leave(self, n):
+        if not isinstance(n, int):
+            raise TypeError("n must be an int") # rule 4
+        if n <= 0:
+            raise ValueError("n must be whole number above 0") # rule 3
+        if (self.parked - n) < 0:
+            raise ValueError("cannot remove more than parked cars") #rule 8
+
+        self.parked -= n #rule 6
+
+p_lot = Lots(9)
+assert p_lot.parked == 0, "p_lot initialization failed, parked is not 0"
+
+def test_rule1_0_negative():
+    try:
+        Lots(-4)
+    except ValueError as e:
+        assert str(e) == "Spaces must be whole number above 0"
+    else:
+        raise AssertionError("ValueError failed: Lots(-4)")
+    try:
+        Lots(0)
+    except ValueError as e:
+        assert str(e) == "Spaces must be whole number above 0"
+    else:
+        raise AssertionError("ValueError failed: Lots(0)")
+    
+def test_rule2_float_str():
+    try:
+        Lots(8.5)
+    except TypeError as e:
+        assert str(e) == "Spaces must be an int"
+    else:
+        raise AssertionError("TypeError failed: Lots(8.5)")
+    try:
+        Lots('eight')
+    except TypeError as e:
+        assert str(e) == "Spaces must be an int"
+    else:
+        raise AssertionError("TypeError failed: Lots('eight')")
+
+
+
+def test_rule3_0_negative():
+    try:
+        p_lot.park(-5)
+    except ValueError as e:
+        assert str(e) == "n must be whole number above 0"
+    else:
+        raise AssertionError("ValueError failed: park(-5)")
+    try:
+        p_lot.park(0)
+    except ValueError as e:
+        assert str(e) == "n must be whole number above 0"
+    else:
+        raise AssertionError("ValueError failed: park(0)")
+    try:
+        p_lot.leave(-99)
+    except ValueError as e:
+        assert str(e) == "n must be whole number above 0"
+    else:
+        raise AssertionError("ValueError failed: leave(-99)")
+    try:
+        p_lot.leave(0)
+    except ValueError as e:
+        assert str(e) == "n must be whole number above 0"
+    else:
+        raise AssertionError("ValueError failed: leave(0)")
+
+    
+def test_rule4_float_str():
+    try:
+        p_lot.park(3.142)
+    except TypeError as e:
+        assert str(e) == "n must be an int"
+    else:
+        raise AssertionError("TypeError failed: park(3.142)")
+    try:
+        p_lot.park('four')
+    except TypeError as e:
+        assert str(e) == "n must be an int"
+    else:
+        raise AssertionError("TypeError failed: park('four')")
+    try:
+        p_lot.leave(5.4)
+    except TypeError as e:
+        assert str(e) == "n must be an int"
+    else:
+        raise AssertionError("TypeError failed: leave(5.4)")
+    try:
+        p_lot.leave("three")
+    except TypeError as e:
+        assert str(e) == "n must be an int"
+    else:
+        raise AssertionError("TypeError failed: leave('three')")
+
+
+# park(4), park(5), leave(2), park(3), leave(7), leave(1), park(6)
+test = Lots(16)
+def test_rule5():
+    test.park(14)
+    assert test.parked == 14, "test park(14) failed"
+
+def test_rule6():
+    test.leave(10)
+    assert test.parked == 4, "test leave(10) failed"
+    
+def test_rule7():
+    try:
+        test.park(40)
+    except ValueError as e:
+        assert str(e) == "parked cars cannot be more than spaces"
+    else:
+        raise AssertionError("ValueError Failed: test park(40)")
+    assert test.parked == 4, "park(40) failed, parked is not 4"
+
+def test_rule8():
+    try:
+        test.leave(6)
+    except ValueError as e:
+        assert str(e) == "parked cars cannot be more than spaces"
+    else:
+        raise AssertionError("ValueError Failed: test leave(6)")
+    
+    assert test.parked == 4, "leave(6) failed, parked is not 4"
+
+
+
+
+
+print("ALL TEST PASS")
+# start 15:26
+# stop 16:01
+
+# def test_rule5():
+#     p_lot.park(4)
+#     p_lot.park(4)
+
+#     p_lot.park(3)
+
+#     p_lot.park(6)
