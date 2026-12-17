@@ -62,8 +62,8 @@ else:
 assert p_lot.parked == 0, "parked is not 0 after leave(1)"
 
 
-p_lot.park(5)
-assert p_lot.parked == 5, "parked is not 5"
+p_lot.park(6)
+assert p_lot.parked == 6, "parked is not 6"
 
 def test_edge_cases():
     p = Lots(20)
@@ -102,6 +102,7 @@ test_edge_cases()
 print("ALL TEST PASS")
 # start 18:02
 # stop 18:22
+
 
 
 # def test_rule5():
