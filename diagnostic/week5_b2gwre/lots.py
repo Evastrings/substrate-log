@@ -4,6 +4,7 @@ class Lots():
             raise TypeError("Spaces must be an int") # rule 2
         if spaces <= 0:
             raise ValueError("Spaces must be whole number above 0") # rule 1
+            # pass
         self.spaces = spaces
         self.parked = 0
 
@@ -29,7 +30,40 @@ class Lots():
 p_lot = Lots(9)
 assert p_lot.parked == 0, "p_lot initialization failed, parked is not 0"
 
+# park(4), park(5), leave(2), park(3), leave(7), leave(1), park(6)
+p_lot.park(4)
+assert p_lot.parked == 4, "parked is not 4"
 
+p_lot.park(5)
+assert p_lot.parked == 9, "parked is not 9"
+
+p_lot.leave(2)
+assert p_lot.parked == 7, "parked is not 7"
+
+try:
+    p_lot.park(3)
+except ValueError as e:
+    assert str(e) == "parked cars cannot be more than spaces"
+else:
+    raise AssertionError("ValueError wasn't raised for adding 3 to 7 with 9 slots")
+assert p_lot.parked == 7, "parked is not 7 after park(3)"
+
+
+p_lot.leave(7)
+assert p_lot.parked == 0, "parked is not 0"
+
+try:
+    p_lot.leave(1)
+except ValueError as e:
+    assert str(e) == "cannot remove more than parked cars"
+else:
+    raise AssertionError("ValueError was not raised for leave(1)")
+
+assert p_lot.parked == 0, "parked is not 0 after leave(1)"
+
+
+p_lot.park(5)
+assert p_lot.parked == 5, "parked is not 5"
 
 def test_edge_cases():
     p = Lots(20)
@@ -58,13 +92,17 @@ def test_edge_cases():
         try:
             func(value)
         except error as e:
-            assert str(e) == message, f"{value!r}: no error raised"
+            assert str(e) == message, f"{value!r}: wrong message {e}"
+        else:
+            raise AssertionError(f"{value!r}: no error raised")
+        
         assert p.parked == 0, f"{value!r}: parked lots changed"
 
 test_edge_cases()
 print("ALL TEST PASS")
-# start 16:22
-# stop 16:42
+# start 18:02
+# stop 18:22
+
 
 # def test_rule5():
 #     p_lot.park(4)
