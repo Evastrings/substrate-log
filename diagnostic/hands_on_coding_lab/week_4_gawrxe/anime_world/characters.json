@@ -1,14 +1,14 @@
 [
     {
         "name": "Queen",
-        "energy": 70,
+        "energy": 85,
         "level": 2,
         "abilities": [
             "Summoning",
             "Alteration"
         ],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Hero X",
@@ -20,7 +20,7 @@
             "3D to 2D"
         ],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Okabe Rintaro",
@@ -31,7 +31,7 @@
             "Enhanced Speed"
         ],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Makise Kurisu",
@@ -39,7 +39,6 @@
         "level": 4.0,
         "abilities": [],
         "training_count": 0,
-        "expenditure": 0,
         "training_cost": 0
     },
     {
@@ -48,7 +47,7 @@
         "level": 2.2,
         "abilities": [],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Kiryuu Moeka",
@@ -56,6 +55,22 @@
         "level": 3.4,
         "abilities": [],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
+    },
+    {
+        "name": "Aki Tomoya",
+        "energy": 50,
+        "level": 5.6,
+        "abilities": [],
+        "training_count": 0,
+        "training_cost": 0
+    },
+    {
+        "name": "Kasumigaoka Utaha",
+        "energy": 80,
+        "level": 9.2,
+        "abilities": [],
+        "training_count": 0,
+        "training_cost": 0
     }
 ]

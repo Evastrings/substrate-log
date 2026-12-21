@@ -6,28 +6,11 @@ from persistence import save_characters, load_characters
 
 
 characters = load_characters()
-# print(characters)
 
-# print(len(characters))
-
-# for character in characters:
-#     print(f"Name: {character['name']}\nEnergy: {character['energy']}\nLevel: {character['level']}")
-
-
-save_characters(characters)
-
-# What would you like to do?
-# 1. View all characters
-
-# 2. Add a new character
-
-# 3. Update a character's energy
-
-# 4. Save and exit
 selected = ""
 
 
-
+valid_selection = ['1', '2', '3', '4']
 while selected != "4":
     selected = input(
             "What would you like to do?\n"
@@ -36,6 +19,9 @@ while selected != "4":
             "\t3. Update a character's energy\n"
             "\t4. Save and exit\n"
         )
+    if selected not in valid_selection:
+        print(f"Enter a valid selection {valid_selection}")
+        print('\n')
     if selected == "1":
         for character in characters:
             print(f"Name: {character['name']}\nEnergy: {character['energy']}\nLevel: {character['level']}")
@@ -45,17 +31,17 @@ while selected != "4":
 
     elif selected == "2":
         new_character = {
-            "name": ...,
-            "energy": ...,
-            "level": ...,
+            "name": None,
+            "energy": None,
+            "level": None,
             "abilities": [],
             "training_count": 0,
-            "expenditure": 0
+            "training_cost": 0
         }
         new_character['name'] = input("Enter character's name: ")
 
-        energy = ""
-        while not (isinstance(energy, int)):
+        energy = None
+        while not (isinstance(energy, int)) or (energy < 0):
             try:
                 energy = int(input("Enter character's energy: "))
                 new_character['energy'] = energy
@@ -64,8 +50,8 @@ while selected != "4":
                 print('\n')
         
 
-        level = ""
-        while not (isinstance(level, float)):
+        level = None
+        while not (isinstance(level, float)) or (level < 0):
             try:
                 level = float(input("Enter character's level: "))
                 level = round(level, 2)
@@ -97,7 +83,7 @@ while selected != "4":
             
         for character in characters:
             if character['name'] == check_character:
-                while not (isinstance(new_energy, int)):
+                while not isinstance(new_energy, int) or new_energy < 0:
                     try:
                         new_energy = int(input("Enter Character's new energy: "))
                         character['energy'] = new_energy
@@ -108,6 +94,7 @@ while selected != "4":
 
 
         print("Character's energy successfully updated")
+        print('\n')
 
 
     
