@@ -34,14 +34,12 @@
         "expenditure": 0
     },
     {
-        "name": "Lucky Cyan",
-        "energy": 100,
-        "level": 7,
-        "abilities": [
-            "Trust",
-            "Good luck"
-        ],
+        "name": "Makise Kurisu",
+        "energy": 70,
+        "level": 4.0,
+        "abilities": [],
         "training_count": 0,
-        "expenditure": 0
+        "expenditure": 0,
+        "training_cost": 0
     }
 ]

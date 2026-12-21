@@ -5,7 +5,7 @@ heroes = [
         "level": 2,
         "abilities": ["Summoning", "Alteration"],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Hero X",
@@ -13,7 +13,7 @@ heroes = [
         "level": 1,
         "abilities": ["Dimensional Travel", "2D to 3D", "3D to 2D"],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Okabe Rintaro",
@@ -21,7 +21,7 @@ heroes = [
         "level": 10,
         "abilities": ["Flight", "Enhanced Speed"],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     },
     {
         "name": "Lucky Cyan",
@@ -29,6 +29,6 @@ heroes = [
         "level": 7,
         "abilities": ["Trust", "Good luck"],
         "training_count": 0,
-        "expenditure": 0
+        "training_cost": 0
     }
 ]
