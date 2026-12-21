@@ -41,5 +41,21 @@
         "training_count": 0,
         "expenditure": 0,
         "training_cost": 0
+    },
+    {
+        "name": "Mayushii Shiina",
+        "energy": 99,
+        "level": 2.2,
+        "abilities": [],
+        "training_count": 0,
+        "expenditure": 0
+    },
+    {
+        "name": "Kiryuu Moeka",
+        "energy": 230,
+        "level": 3.4,
+        "abilities": [],
+        "training_count": 0,
+        "expenditure": 0
     }
 ]
