@@ -65,7 +65,8 @@ def forward_map(img, M):
 
 assert np.array_equal(forward_map(img, M1), np.array([[6, 3], [2, 8], [9, 1]], dtype=np.uint8)), "forward map(img, M1) failed"
 assert np.array_equal(forward_map(img, M2), np.array([[3, 8, 1], [0, 0, 0], [0, 0, 0], [6, 2, 9]], dtype=np.uint8)), "forward map(img, M2) failed"
-assert forward_map(img, M2).dtype == img.dtype
+assert forward_map(img, M1).dtype == img.dtype, "img, M1 dtype is not the same"
+assert forward_map(img, M2).dtype == img.dtype, "img, M2 dtype is not the same"
 
 assert np.array_equal(forward_map(img_1x1, M1), np.array([[7]])), "forward map(img1x1, M1) failed"
 assert np.array_equal(forward_map(img_1x1, M2), np.array([[7]])), "forward map(img1x1, M2) failed"

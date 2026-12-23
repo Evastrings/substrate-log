@@ -162,3 +162,20 @@ def battle_report(character):
 # - can_train()
 # - train_character()
 # - simulate_training()
+
+# Exercise 6 — Modular thinking
+# Design a file structure for an anime world simulation that will eventually manage:
+# - Characters.
+# - Cities.
+# - Training.
+# - Abilities.
+# - Weather.
+# - World events.
+
+# anime_world_simulation/ 
+# character.py -> contains functions that relates to character info, 
+# city.py -> functions about environments, geography, buildings etc
+# training.py -> specific funtion for imrpoving character abilitities, determining if they can train, level up, pass challenges
+# ability.py -> contains info and tools to manipulate character's ability in the world
+# weather.py #contains function about weather, info about specific weather coditonis, possible event it might trigger
+# world_event.py -> contains functions that relates to events, sequences that'll happen in that world

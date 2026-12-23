@@ -72,19 +72,7 @@ def calculate_training_cost(character):
 def can_train(character):
     return character['energy'] < calculate_training_cost(character)
 
-# def train_character(character):
-    # expenditure = calculate_training_cost(character)
-    
-    # if can_train(character):
-    #     print("Training Failed")
-    # else:
-    #     print("Training Successful")
-    #     character['energy'] -= expenditure
-    #     character['training_count'] += 1
-    #     character['level'] += 0.2
-    #     character['level'] = round(character['level'], 2)
 
-    #     character['expenditure'] = calculate_training_cost(character)
 def train_character(character):
     cost = calculate_training_cost(character)
 
@@ -109,7 +97,6 @@ print(characters)
 
 
 def simulate_training(characters):
-    i = 0
     while any(can_train(character) for character in characters):
       for character in characters:
         if can_train(character):
@@ -131,6 +118,35 @@ simulate_training(characters)
 print("====FINAL STATE")
 print(characters)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# def train_character(character):
+    # expenditure = calculate_training_cost(character)
+    
+    # if can_train(character):
+    #     print("Training Failed")
+    # else:
+    #     print("Training Successful")
+    #     character['energy'] -= expenditure
+    #     character['training_count'] += 1
+    #     character['level'] += 0.2
+    #     character['level'] = round(character['level'], 2)
+
+    #     character['expenditure'] = calculate_training_cost(character)
 # display_character()
 
 # 

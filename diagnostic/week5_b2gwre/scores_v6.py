@@ -34,9 +34,9 @@ def read_file(filename):
             name, score = split_line
             score = int(score)
 
-            # if name in file_dict: #rule 6
-            #     skipped += 1
-            #     continue
+            if name in file_dict: #rule 6
+                skipped += 1
+                continue
 
             file_dict[name] = score
             scores.append(score)
@@ -63,7 +63,7 @@ try:
         f"Highest name: {sc[1]}\n"
         f"Skipped Lines: {sc[2]}\n"
     )
-except ValueError:
+except FileNotFoundError:
     print("Sorry your file doesn't exist")
 
 try:

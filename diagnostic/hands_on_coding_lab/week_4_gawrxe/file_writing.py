@@ -15,3 +15,4 @@ file.write("Energy: 80\n")
 file.write("Level: 8\n")
 
 file.close()
+

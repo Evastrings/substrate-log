@@ -15,7 +15,7 @@ if 'battle' in dialogue:
 # [ ] Exercise 3: User input
 # Ask a user for a character name, energy, and level. Convert numerical inputs to the correct types and print a formatted character profile.
 character_name =  input("Enter character's name: ")
-energy = int(input("Enter character's level: "))
+energy = int(input("Enter character's energy: "))
 level = float(input("Enter character's level: "))
 
 print(f"Here is your character's stat:\nName: {character_name}\nEnergy: {energy}\nLevel: {level}")
@@ -32,9 +32,11 @@ with open('anime_character.txt', 'w') as f:
         f.write(f"{character}\n")
 
 with open('anime_character.txt', 'r') as f:
-    content = f.read()
+    for line in f:
+        print(line.strip())
+    # content = f.read()
 
-print(content)
+# print(content)
 
 
 
@@ -56,8 +58,8 @@ with open("cyan.json", 'r') as f:
     cyan = json.load(f)
 
 print(cyan)
-# [ ] Exercise 6: Multiple characters
 
+# [ ] Exercise 6: Multiple characters
 # Save a list containing at least three character dictionaries into JSON. Load it and display each character's name and energy.
 
 characters = [
@@ -102,4 +104,4 @@ with open('characters_list.json', 'r') as f:
     loaded_characters = json.load(f)
 
 for charac in loaded_characters:
-    print(f"Name: {charac['name']}\n Energy: {charac['energy']}")
+    print(f"Name: {charac['name']}\nEnergy: {charac['energy']}")
